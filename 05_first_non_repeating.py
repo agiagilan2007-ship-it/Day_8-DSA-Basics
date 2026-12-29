@@ -37,6 +37,17 @@ print(first_non_repeating_char("aabbcc"))       # None
 # -------------------- Practice Exercise --------------------
 # Solve the same problem without using extra space (only if string contains lowercase letters)
 
+def first_non_repeating_char(s):
+    freq = [0] * 26
+
+    for ch in s:
+        freq[ord(ch) - ord('a')] += 1
+
+    for ch in s:
+        if freq[ord(ch) - ord('a')] == 1:
+            return ch
+
+    return None
 
 # ====================== AI PROMPT ======================
 # Copy the prompt below and paste it to any AI
