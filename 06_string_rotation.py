@@ -30,6 +30,25 @@ print(is_rotation("waterbottle", "erbottlewat"))  # True
 # -------------------- Practice Exercise --------------------
 # Write a version that also returns the number of rotations needed
 
+def rotation_count(s1, s2):
+
+    if len(s1) != len(s2):
+        return -1
+
+    for i in range(len(s1)):
+
+        rotated = s1[i:] + s1[:i]
+
+        if rotated == s2:
+            return i
+
+    return -1
+
+
+print(rotation_count("ABCD", "CDAB"))
+print(rotation_count("ABCD", "BCDA"))
+print(rotation_count("ABCD", "ABCD"))
+print(rotation_count("ABCD", "ACBD"))
 
 # ====================== AI PROMPT ======================
 # Copy the prompt below and paste it to any AI
